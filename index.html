@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinical Exergame Science</title>
+<style>
+  body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: #eef2f5; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    height: 100vh; 
+    margin: 0; 
+  }
+  .slider-container { 
+    width: 90%; 
+    max-width: 900px; 
+    height: 65vh; 
+    min-height: 500px;
+    position: relative; 
+    overflow: hidden; 
+    background: white; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    border-radius: 12px; 
+  }
+  .slide { 
+    position: absolute; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    opacity: 0; 
+    transition: opacity 0.4s ease-in-out; 
+    padding: 50px; 
+    box-sizing: border-box; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    pointer-events: none;
+  }
+  .slide.active { 
+    opacity: 1; 
+    z-index: 1; 
+    pointer-events: auto;
+  }
+  h2 { 
+    color: #2c3e50; 
+    border-bottom: 2px solid #3498db; 
+    padding-bottom: 10px; 
+    margin-top: 0;
+  }
+  p { font-size: 1.1em; color: #555; line-height: 1.5; }
+  ul, ol { font-size: 1.1em; color: #34495e; line-height: 1.8; margin-top: 5px;}
+  strong { color: #2c3e50; }
+  .controls { 
+    margin-top: 30px; 
+    display: flex; 
+    gap: 15px;
+    align-items: center;
+  }
+  button { 
+    padding: 12px 24px; 
+    font-size: 16px; 
+    font-weight: bold;
+    cursor: pointer; 
+    border: none; 
+    background-color: #3498db; 
+    color: white; 
+    border-radius: 6px; 
+    transition: background 0.3s;
+  }
+  button:hover { background-color: #2980b9; }
+  .slide-counter { font-size: 1.1em; font-weight: bold; color: #555; }
+
+  /* Word Cloud Specific Styles */
+  .word-cloud-area {
+    width: 100%;
+    height: 220px;
+    border: 2px dashed #bdc3c7;
+    border-radius: 8px;
+    margin: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #fafafa;
+  }
+  .word-cloud-area span {
+    transition: all 0.3s ease;
+    text-transform: capitalize;
+  }
+  .input-area {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  .input-area input {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 60%;
+    outline: none;
+  }
+  .input-area input:focus {
+    border-color: #3498db;
+  }
+</style>
+</head>
+<body>
+
+<div class="slider-container" id="slider">
+  
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <h2>1. The Science of Serious Exergames</h2>
+    <p>Exergames bridge biomechanics, game design, and clinical rehabilitation.</p>
+    <ul>
+      <li><strong>Capture:</strong> Involves biomechanical input mapping to read the body.</li>
+      <li><strong>Process:</strong> Focuses on neural integration and dynamic difficulty adjustment (DDA).</li>
+      <li><strong>Apply:</strong> Targets specific clinical rehabilitation outcomes to heal the body.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 2: Word Cloud -->
+  <div class="slide">
+    <h2>2. Interactive: Exergame in one word?</h2>
+    <p>What comes to mind when you think of clinical exergames? Type a word and press submit.</p>
+    
+    <div class="word-cloud-area" id="word-cloud">
+      <!-- Dynamically added words will appear here -->
+    </div>
+    
+    <div class="input-area">
+      <input type="text" id="word-input" placeholder="e.g., Rehabilitation, Movement, Fun...">
+      <button onclick="addWord()">Submit</button>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <h2>3. Input Modalities for Movement Tracking</h2>
+    <p>Systems use different technologies to track human movement accurately.</p>
+    <ul>
+      <li><strong>Vision-Based:</strong> Marker-less cameras track 20+ joints to estimate mechanical work and metabolic energy.</li>
+      <li><strong>Kinematic Wearables (IMUs):</strong> Uses accelerometers to track joint angles, best for unconstrained gait and localized orthopedic rehab.</li>
+      <li><strong>Kinetic & Force-Plates:</strong> Uses embedded load cells to measure displacement via center of pressure formulas, optimizing for balance control.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <h2>4. The Neural Integration Loop</h2>
+    <p>A five-step process defines how the brain interacts with exergame mechanics.</p>
+    <ol>
+      <li><strong>Sensing:</strong> Continuous capture of joint positions or center of pressure.</li>
+      <li><strong>Metric Translation:</strong> Algorithms convert raw movement to metrics like speed or symmetry.</li>
+      <li><strong>Sensory Delivery:</strong> Provides visual anchors, auditory sonification, and somatosensory resistance.</li>
+      <li><strong>Legibility & Comprehension:</strong> The user's cognitive connection merges external system feedback with internal proprioception.</li>
+      <li><strong>Performance Intention:</strong> The brain updates motor planning for the next movement cycle.</li>
+    </ol>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide">
+    <h2>5. Game Design Theory: Sinclair's Dual-Flow Model</h2>
+    <p>Clinical exergames must balance physical effectiveness with cognitive attractiveness.</p>
+    <ul>
+      <li><strong>The Flow Zone:</strong> Games like "Astrojumper" offer balanced strenuous and complex activities, masking the user's perceived exertion.</li>
+      <li><strong>Low Engagement:</strong> Low physical and low cognitive games (e.g., "Sweet Harvest") fail to generate training adherence.</li>
+      <li><strong>High Physical / Low Cognitive:</strong> Games like "Washboard" offer high fitness utility but lack psychological engagement.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 6 -->
+  <div class="slide">
+    <h2>6. Dynamic Difficulty Adjustment (DDA)</h2>
+    <p>DDA algorithms are utilized to keep users engaged, but introduce specific challenges.</p>
+    <ul>
+      <li><strong>Performance-Based:</strong> Adjusts via user scores to find the optimal challenge-skill balance.</li>
+      <li><strong>All-Data (Physiological):</strong> Integrates heart rate and biofeedback for high accuracy in matching difficulty.</li>
+      <li><strong>The Agency Paradox:</strong> When difficulty scales purely on autonomic biofeedback rather than conscious actions, players experience a disconnect and lose motivation.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 7 -->
+  <div class="slide">
+    <h2>7. Clinical Efficacy Across Populations</h2>
+    <p>Different populations require tailored platform technologies and target varying outcomes.</p>
+    <ul>
+      <li><strong>Older Adults:</strong> Interactive stepping improves dynamic balance and walking speed.</li>
+      <li><strong>Mild Cognitive Impairment:</strong> Balance games produce gait gains through high-difficulty cognitive-motor training.</li>
+      <li><strong>Knee Osteoarthritis & Stroke:</strong> IMUs improve quad strength, while force plates enhance lateral weight-shifting with high motivation.</li>
+      <li><strong>Adolescent Depression:</strong> Multisensory interactive games significantly reduce cognitive deficits and depressive symptoms.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 8 -->
+  <div class="slide">
+    <h2>8. Designing for Health: The P-III Framework</h2>
+    <p>A phased approach ensures clinical safety before adding game mechanics.</p>
+    <ul>
+      <li><strong>Phase 1 & 2:</strong> Isolate physical interaction for biomechanical safety, then test sensor accuracy in real-world environments continuously.</li>
+      <li><strong>Phase 3:</strong> Integrate gamification by aligning meaning and patient autonomy.</li>
+      <li><strong>Countering Movement Attenuation:</strong> To stop players from minimizing energy output as they gain skill, game progression must be linked directly to sustained movement metrics.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 9 -->
+  <div class="slide">
+    <h2>9. The Limitations Landscape</h2>
+    <p>There are multiple barriers to deploying effective remote exergames.</p>
+    <ul>
+      <li><strong>Technical & Accessibility:</strong> AI accuracy drops in varied lighting, while hardware costs limit access.</li>
+      <li><strong>Usability & Effectiveness:</strong> Complex interfaces alienate older users, and high individual variability means one movement might heal one patient but injure another.</li>
+      <li><strong>Safety & Ethics:</strong> Unsupervised environments risk musculoskeletal strain, while continuous camera monitoring raises data privacy concerns.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 10 -->
+  <div class="slide">
+    <h2>10. Friction Points: Tele-Rehab & Frail Adults</h2>
+    <p>Older or frail adults experience compounded barriers in remote rehabilitation.</p>
+    <ul>
+      <li><strong>Barrier Rings:</strong> They face systemic lack of physical supervision, cognitive declines affecting instruction retention, and acute physical fear of falling.</li>
+      <li><strong>The Multiplayer Imperative:</strong> Integrating social or multiplayer modes is critical for this cohort to counteract isolation and prevent motivation drop-offs.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 11 -->
+  <div class="slide">
+    <h2>11. The Future Exergame Architecture</h2>
+    <p>Future deployment strategies will evolve beyond basic 2D detection.</p>
+    <ul>
+      <li><strong>Refined AI:</strong> Leveraging transfer learning to adapt models for diverse body types and edge-case environments.</li>
+      <li><strong>Immersive Reality:</strong> Merging extended reality and haptics to safely ground patients in virtual spaces.</li>
+      <li><strong>Personalized Empathy:</strong> Shifting to autonomic self-regulation (like biofeedback breathing games) while intentionally preserving the player's conscious agency.</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="controls">
+  <button onclick="prevSlide()">&#10094; Previous</button>
+  <span class="slide-counter" id="slide-counter">1 / 11</span>
+  <button onclick="nextSlide()">Next &#10095;</button>
+</div>
+
+<script>
+  // --- Slide Navigation Logic ---
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('slide-counter');
+
+  function updateSlide() {
+    slides.forEach((slide, index) => {
+      slide.classList.remove('active');
+      if (index === currentSlide) {
+        slide.classList.add('active');
+      }
+    });
+    counter.textContent = `${currentSlide + 1} / ${slides.length}`;
+  }
+
+  function nextSlide() { 
+    currentSlide = (currentSlide + 1) % slides.length; 
+    updateSlide(); 
+  }
+
+  function prevSlide() { 
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length; 
+    updateSlide(); 
+  }
+  
+  updateSlide();
+
+
+  // --- Word Cloud Logic ---
+  const wordCounts = {};
+  const colors = ['#3498db', '#e74c3c', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c', '#34495e'];
+
+  function addWord() {
+    const inputField = document.getElementById('word-input');
+    // Convert to lowercase for consistent counting
+    const word = inputField.value.trim().toLowerCase(); 
+    
+    if (word !== "") {
+      // Increment count or set to 1
+      wordCounts[word] = (wordCounts[word] || 0) + 1;
+      inputField.value = ''; // Clear input
+      renderWordCloud();
+    }
+  }
+
+  function renderWordCloud() {
+    const cloudContainer = document.getElementById('word-cloud');
+    cloudContainer.innerHTML = ''; // Clear existing words
+    
+    // Loop through the saved words and render them
+    for (const [word, count] of Object.entries(wordCounts)) {
+      const span = document.createElement('span');
+      span.textContent = word;
+      
+      // Calculate font size based on frequency (base 16px + 6px per submission)
+      const fontSize = Math.min(16 + (count * 6), 56); 
+      span.style.fontSize = fontSize + 'px';
+      
+      // Assign a random color from the palette
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      span.style.color = randomColor;
+      span.style.fontWeight = 'bold';
+      
+      cloudContainer.appendChild(span);
+    }
+  }
+
+  // Allow pressing 'Enter' to submit a word
+  document.getElementById('word-input').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+          addWord();
+      }
+  });
+</script>
+
+</body>
+</html>
